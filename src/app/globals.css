@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 33% 6%;
+  --foreground: 35 22% 92%;
+  --card: 223 20% 10%;
+  --card-foreground: 35 22% 92%;
+  --primary: 42 38% 72%;
+  --primary-foreground: 220 28% 8%;
+  --secondary: 220 18% 14%;
+  --secondary-foreground: 35 22% 92%;
+  --accent: 221 18% 18%;
+  --accent-foreground: 35 22% 92%;
+  --muted: 222 16% 13%;
+  --muted-foreground: 218 10% 64%;
+  --surface: 220 19% 11%;
+  --surface-foreground: 35 22% 92%;
+  --border: 222 14% 20%;
+  --input: 222 14% 20%;
+  --ring: 42 38% 72%;
+  --metal-warm: 42 38% 72%;
+  --metal-cool: 215 14% 70%;
+  --radius-xs: 1.125rem;
+  --radius-sm: 1.5rem;
+  --radius: 1.75rem;
+  --radius-lg: 2rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(215, 201, 182, 0.09), transparent 20%),
+      radial-gradient(circle at 15% 18%, rgba(42, 47, 59, 0.2), transparent 26%),
+      linear-gradient(180deg, #0a0c10 0%, #06080c 48%, #05070a 100%);
+    color: hsl(var(--foreground));
+    font-family: var(--font-body), sans-serif;
+    font-feature-settings: "liga" 1, "calt" 1, "ss01" 1;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.01em;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+    opacity: 0.08;
+  }
+
+  ::selection {
+    background: rgba(215, 201, 182, 0.24);
+    color: white;
+  }
+
+  a:focus-visible {
+    outline: 2px solid rgba(215, 201, 182, 0.72);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface-panel {
+    @apply rounded-[var(--radius-lg)] bg-[linear-gradient(180deg,rgba(20,22,27,0.82),rgba(9,11,15,0.72))] shadow-panel;
+  }
+
+  .squircle {
+    border-radius: var(--radius);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
